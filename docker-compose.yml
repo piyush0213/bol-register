@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # All optional. The app starts and works with none of these set.
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      STT_ENGINE: ${STT_ENGINE:-whisper}
+      WHISPER_THREADS: ${WHISPER_THREADS:-4}
+    volumes:
+      - bolreg-data:/data
+    restart: unless-stopped
+
+volumes:
+  bolreg-data:

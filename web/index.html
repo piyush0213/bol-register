@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5132">
+  <title>बोल-रजिस्टर · Bol-Register</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="34" height="34">
+      <div>
+        <h1>बोल-रजिस्टर</h1>
+        <p>Bol-Register · आशा विज़िट, बोलकर दर्ज करें</p>
+      </div>
+    </div>
+    <div class="status">
+      <span id="netBadge" class="badge">…</span>
+      <span id="sttBadge" class="badge">…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="capture card" aria-live="polite">
+      <p id="prompt" class="prompt">माइक दबाइए और विज़िट के बारे में बोलिए</p>
+      <p class="hint" id="hint">जैसे: “सुनीता देवी के घर गई, सात महीने की गर्भवती, वजन 52 किलो, बीपी 120 बटा 80, हीमोग्लोबिन 9.5, आयरन की गोली दी, अगली विज़िट 15 दिन बाद”</p>
+
+      <button id="mic" class="mic" aria-label="बोलना शुरू करें / Start speaking">
+        <svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
+        <span class="ring"></span>
+      </button>
+      <div id="level" class="level"><i></i></div>
+      <p id="state" class="state">तैयार · Ready</p>
+
+      <div id="transcriptBox" class="transcript hidden">
+        <span class="label">आपने कहा · You said</span>
+        <p id="transcript"></p>
+      </div>
+
+      <details id="typeBox" class="typebox">
+        <summary>बोल नहीं पा रहे? टाइप करें · Type instead</summary>
+        <textarea id="typed" rows="3" placeholder="विज़िट की जानकारी लिखें…"></textarea>
+        <button id="typedGo" class="btn">दर्ज करें · Submit</button>
+      </details>
+    </section>
+
+    <section id="review" class="card review hidden">
+      <div class="review-head">
+        <h2>जांच लें · Check before saving</h2>
+        <span id="riskPill" class="pill">—</span>
+      </div>
+      <dl id="fields" class="fields"></dl>
+      <ul id="flags" class="flags"></ul>
+      <p id="readback" class="readback"></p>
+      <div class="actions">
+        <button id="confirmBtn" class="btn primary">✓ हाँ, सेव करें</button>
+        <button id="correctBtn" class="btn">🎙 बदलाव बोलें</button>
+        <button id="discardBtn" class="btn ghost">✕ रद्द</button>
+      </div>
+      <p class="hint">आप बस “हाँ” बोलकर भी सेव कर सकती हैं · Say “haan” to save, or speak the correction (e.g. “वजन 54 किलो”).</p>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>आज की विज़िट · Today <span id="count" class="count">0</span></h2>
+        <div class="list-actions">
+          <button id="syncBtn" class="btn small">⟳ सिंक</button>
+          <a id="csvBtn" class="btn small" href="api/visits.csv">⬇ CSV</a>
+        </div>
+      </div>
+      <ul id="visits" class="visits"></ul>
+      <p id="empty" class="empty">अभी कोई विज़िट दर्ज नहीं · No visits yet</p>
+    </section>
+
+    <section class="card">
+      <h2>आने वाली विज़िट · Due soon</h2>
+      <ul id="due" class="visits due"></ul>
+      <p id="dueEmpty" class="empty">कोई अगली विज़िट तय नहीं</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    आवाज़ फ़ोन/सर्वर पर ही समझी जाती है · Speech is processed on-premise, no cloud key needed ·
+    <a href="https://github.com/piyush0213/bol-register" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+data
+.git
+demo
+tests
+docs
+*.md
+.env

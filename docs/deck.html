@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Bol-Register pitch deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Nirmala UI", "Segoe UI", sans-serif; color: #1c2321; }
+section { width: 1280px; height: 720px; padding: 56px 80px; page-break-after: always; position: relative; background: #fbfaf6; overflow: hidden; }
+section.dark { background: linear-gradient(135deg,#0f5132,#146c43); color: #fff; }
+h1 { font-size: 60px; margin: 0 0 8px; } h2 { font-size: 40px; margin: 0 0 22px; color: #0f5132; }
+.dark h2 { color: #fff; }
+.k { font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: #198754; margin-bottom: 8px; }
+.dark .k { color: #b7f0cf; }
+p, li { font-size: 22px; line-height: 1.5; } ul { margin: 0; padding-left: 26px; } li { margin: 4px 0; }
+.lead { font-size: 28px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.box { background: #fff; border: 1px solid #e3ded3; border-radius: 16px; padding: 18px 22px; }
+.box h3 { margin: 0 0 6px; font-size: 22px; color: #0f5132; }
+.box p, .box li { font-size: 19px; }
+.big { font-size: 44px; font-weight: 700; color: #0f5132; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e3ded3; vertical-align: top; }
+th { background: #eaf5ef; color: #0f5132; }
+.foot { position: absolute; bottom: 22px; left: 80px; right: 80px; font-size: 14px; color: #7a857f; display: flex; justify-content: space-between; }
+.dark .foot { color: #cde9d9; }
+.quote { font-size: 24px; background: #eaf5ef; border-left: 6px solid #198754; padding: 14px 20px; border-radius: 8px; }
+.small { font-size: 16px; color: #5d6b66; }
+section { padding: 40px 70px 50px; } h2 { font-size: 33px; margin-bottom: 14px; } p, li { font-size: 19px; line-height: 1.42; } .box { padding: 12px 18px; } .box p, .box li { font-size: 16.5px; } .box h3 { font-size: 20px; } table { font-size: 14px; } th, td { padding: 5px 8px; } .grid3 { gap: 14px; } .grid { gap: 20px; } .big { font-size: 38px; } .lead { font-size: 26px; } .quote { font-size: 20px; }
+</style></head><body>
+
+<section class="dark">
+  <div class="k">Build for Bharat · Round 2 · Healthcare access</div>
+  <h1>बोल-रजिस्टर · Bol-Register</h1>
+  <p class="lead">A voice-first visit register for India's ASHA health workers.<br>Speak the home visit once, in Hindi. The app fills the record, reads it back, and saves it when she says “हाँ”.</p>
+  <p>Working prototype · runs offline · on-premise speech recognition · no API keys</p>
+  <p>Code: github.com/piyush0213/bol-register &nbsp;·&nbsp; Run: docker compose up</p>
+  <div class="foot"><span>Piyush Prajapati (solo)</span><span>1</span></div>
+</section>
+
+<section>
+  <div class="k">Problem</div>
+  <h2>India's frontline health records are written twice, mostly at night</h2>
+  <div class="grid">
+    <div>
+      <ul>
+        <li>About <b>10 lakh (1 million) ASHAs</b> visit pregnant women, new mothers and infants in their villages every day.</li>
+        <li>Each visit is written into paper registers and then typed again into government apps and portals (RCH / ANMOL via the ANM).</li>
+        <li>The forms are mostly numbers: weight, BP, haemoglobin, IFA tablets, vaccines, next-visit date. Typing Devanagari on a budget phone is slow.</li>
+        <li>Result: late, incomplete or mistyped records. Incentive payments get delayed, and <b>high-risk mothers can be missed</b> because a BP of 150/100 sits in a notebook.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box"><h3>Why voice fixes it</h3>
+        <p>ASHAs already report visits by speaking, to the ANM, at meetings and on phone calls. Speaking one sentence at the doorstep is faster than filling a 12-field form, needs no typing skill, and works for workers with low digital literacy.</p></div>
+      <p class="quote">“सुनीता देवी के घर गई, सात महीने की गर्भवती है, वजन 52 किलो, बीपी 120 बटा 80, हीमोग्लोबिन 9.5…” → one complete record.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Bol-Register</span><span>2</span></div>
+</section>
+
+<section>
+  <div class="k">Solution</div>
+  <h2>One core flow, done entirely by voice</h2>
+  <div class="grid3">
+    <div class="box"><h3>1 · Speak</h3><p>Tap the mic and describe the visit in natural Hindi, Hinglish or English. Recording stops automatically when she stops talking.</p></div>
+    <div class="box"><h3>2 · Understand</h3><p>On-premise Whisper turns speech into text. The on-device parser extracts name, visit type (ANC/PNC/HBNC/Immunization), pregnancy month, weight, BP, Hb, IFA, vaccines, danger signs, referral and next visit. It handles spoken Hindi numbers like “एक सौ बीस बटा अस्सी” = 120/80.</p></div>
+    <div class="box"><h3>3 · Check & alert</h3><p>Risk rules flag high BP (≥140/90), anaemia (Hb &lt; 11; severe &lt; 7), danger signs (bleeding, swelling, severe headache, fits, reduced foetal movement) and low maternal weight.</p></div>
+    <div class="box"><h3>4 · Read back</h3><p>The app reads the record aloud in Hindi and names any missing fields, so errors are caught before saving.</p></div>
+    <div class="box"><h3>5 · Confirm by voice</h3><p>“हाँ” saves, “नहीं” discards, and a spoken correction (“वजन पचपन किलो”) changes only that field and reads only that field back.</p></div>
+    <div class="box"><h3>6 · Save offline, sync later</h3><p>Saved on the phone first, synced when there is network. Shows today's visits and upcoming due visits, plus a CSV export in register column order.</p></div>
+  </div>
+  <div class="foot"><span>Bol-Register</span><span>3</span></div>
+</section>
+
+<section>
+  <div class="k">Who it is for</div>
+  <h2>Users and buyers</h2>
+  <div class="grid">
+    <div class="box"><h3>Primary user: the ASHA</h3>
+      <ul><li>Woman, usually 25–45, in a village or urban slum, covering about 1,000 people.</li>
+      <li>Has a budget Android phone, patchy data, and varying literacy and typing comfort.</li>
+      <li>Logs several home visits a day. Paid partly by incentives that depend on records.</li>
+      <li>Needs: fewer hours on paperwork, fewer rejected entries, and an early warning for risky cases.</li></ul></div>
+    <div class="box"><h3>Who else benefits</h3>
+      <ul><li><b>ANM / ASHA facilitator</b>: gets complete, legible, same-day records and a high-risk list.</li>
+      <li><b>Block / district health officers</b>: timely data for ANC coverage, anaemia and immunisation.</li>
+      <li><b>Mothers and infants</b>: faster referral when BP, Hb or danger signs are abnormal.</li>
+      <li><b>Buyers</b>: State NHM missions, district health societies, and NGOs or CSR programmes that run ASHA support.</li></ul></div>
+  </div>
+  <div class="foot"><span>Bol-Register</span><span>4</span></div>
+</section>
+
+<section>
+  <div class="k">Addressable market</div>
+  <h2>A large, defined user base with a single budget owner per state</h2>
+  <div class="grid3">
+    <div class="box"><div class="big">~10 lakh</div><p>ASHAs across India: the core users.</p></div>
+    <div class="box"><div class="big">~13–14 lakh</div><p>Anganwadi workers who keep similar registers (nutrition, growth monitoring). The same voice flow extends to them.</p></div>
+    <div class="box"><div class="big">36</div><p>States/UTs. Each runs ASHA programmes through its NHM budget, so a few buyers cover millions of users.</p></div>
+  </div>
+  <p><b>Sizing (hypothesis to validate in pilots):</b> priced at ₹30–50 per ASHA per month as a state/district service (software + support, running on government or NGO servers), the ASHA segment alone is about <b>₹36–60 crore a year</b> (10 lakh × ₹30–50 × 12). Anganwadi workers would roughly double that.</p>
+  <p class="small">Figures are rounded public estimates; prices are our assumptions, not quotes. The serviceable first market is NGO-run ASHA programmes and 1–2 innovation-friendly states.</p>
+  <div class="foot"><span>Bol-Register</span><span>5</span></div>
+</section>
+
+<section>
+  <div class="k">What it depends on</div>
+  <h2>Third-party dependencies, cost and availability risks</h2>
+  <table>
+    <tr><th>Dependency</th><th>Used for</th><th>Cost</th><th>Risk</th><th>Mitigation</th></tr>
+    <tr><td>OpenAI Whisper model via faster-whisper / CTranslate2 (open source, MIT)</td><td>Hindi speech → text, on our own server</td><td>₹0 licence; CPU server cost only</td><td>Accuracy falls with noise, dialects and code-mixing; CPU latency of a few seconds</td><td>Read-back + voice confirm catches errors; parser tolerates common slips; next: fine-tune on Indic speech data or switch to open Indic ASR models</td></tr>
+    <tr><td>Browser Web Speech API (Chrome/Edge)</td><td>Fallback speech recognition when the server model is unavailable</td><td>Free to us</td><td>Needs internet; vendor can change or limit it; not on every browser</td><td>Optional fallback only. The core path uses our own Whisper server</td></tr>
+    <tr><td>Phone text-to-speech (Android Hindi voice)</td><td>Reading the record aloud</td><td>Free, on device</td><td>Some phones lack a Hindi voice</td><td>Read-back is also shown on screen; next: server-side open Indic TTS</td></tr>
+    <tr><td>Python, FastAPI, SQLite, Docker</td><td>API, sync and storage</td><td>Free, open source</td><td>Low</td><td>Standard, replaceable stack</td></tr>
+    <tr><td>Government portals (RCH / ANMOL)</td><td>Final system of record</td><td>None</td><td>No open write API; integration needs state approval</td><td>CSV export in register order today; API integration via state NHM partnership</td></tr>
+    <tr><td>Hosting (state data centre / NGO server / cloud)</td><td>Running the server</td><td>Estimate: one 8-core CPU server per district (~₹3–5k/month cloud)</td><td>Data-protection rules (DPDP Act) for health data</td><td>On-premise by design: audio never leaves the government/NGO server; no third-party AI API</td></tr>
+  </table>
+  <div class="foot"><span>Bol-Register</span><span>6</span></div>
+</section>
+
+<section>
+  <div class="k">Unit economics (estimates)</div>
+  <h2>Cheap to run because there is no per-minute AI bill</h2>
+  <div class="grid">
+    <div class="box"><h3>Measured in the prototype</h3>
+      <ul><li>A 12–17 s spoken visit transcribes in about 4–8 s with Whisper <i>small</i> on a laptop CPU (int8).</li>
+      <li>Short confirmations (“हाँ”) take about 2–3 s.</li>
+      <li>The parser and risk rules run instantly on the phone, even offline.</li></ul></div>
+    <div class="box"><h3>Scaling estimate</h3>
+      <ul><li>~10 visits/day × ~15 s audio ≈ 2.5 min of speech per ASHA per day.</li>
+      <li>At roughly 0.3–0.5 s of CPU per second of audio, a single 8-core server can serve on the order of a thousand ASHAs over a working day.</li>
+      <li>Marginal cost per ASHA: a few rupees a month in compute, versus per-minute fees with cloud speech APIs.</li></ul></div>
+  </div>
+  <p class="small">Scaling numbers are back-of-envelope estimates from prototype timings. A pilot will measure real load.</p>
+  <div class="foot"><span>Bol-Register</span><span>7</span></div>
+</section>
+
+<section>
+  <div class="k">Launch plan</div>
+  <h2>Go-to-market: pilot → district → state</h2>
+  <div class="grid3">
+    <div class="box"><h3>0–3 months · Pilot</h3>
+      <ul><li>Partner with one NGO that supports ASHAs in a Hindi-speaking block (UP / Bihar / MP / Rajasthan).</li>
+      <li>30–50 ASHAs, Android phones, one block-level server.</li>
+      <li>Training in one facilitator meeting plus a WhatsApp demo video.</li>
+      <li>Measure: time per visit record, field-error rate vs paper, same-day completeness, high-risk cases flagged.</li></ul></div>
+    <div class="box"><h3>3–9 months · District</h3>
+      <ul><li>Use pilot data to pitch the District Health Society / state NHM innovation cell.</li>
+      <li>Add an ANM dashboard, a high-risk SMS alert to the ANM, and more dialects.</li>
+      <li>Train through ASHA facilitators (train-the-trainer).</li></ul></div>
+    <div class="box"><h3>9–24 months · State</h3>
+      <ul><li>Budget line in the state NHM Programme Implementation Plan (PIP), or CSR funding for NGO-run districts.</li>
+      <li>Portal integration with state approval.</li>
+      <li>Extend to Anganwadi registers and more languages (Bhojpuri, Marathi, Bengali…).</li></ul></div>
+  </div>
+  <p><b>Revenue:</b> annual per-ASHA service fee paid by the state/NGO (software, model updates, support). Deployment stays on the buyer's servers. <b>Why we win:</b> voice-first and offline, no per-minute AI cost, and health data stays on government infrastructure.</p>
+  <div class="foot"><span>Bol-Register</span><span>8</span></div>
+</section>
+
+<section>
+  <div class="k">Status and next steps</div>
+  <h2>What works today, and what is next</h2>
+  <div class="grid">
+    <div class="box"><h3>Working in the prototype</h3>
+      <ul><li>End-to-end voice flow: speak → transcribe → parse → risk flags → Hindi read-back → voice confirm/correct → save → sync.</li>
+      <li>Offline-first phone storage, today's list, due-visit list, CSV export.</li>
+      <li>Runs with docker compose up and no keys. 13 automated parser tests built from real Whisper outputs.</li></ul></div>
+    <div class="box"><h3>Next (Round 3)</h3>
+      <ul><li>Test with real ASHAs; tune the parser on their words and dialects.</li>
+      <li>ANM dashboard with high-risk alerts.</li>
+      <li>Noise robustness: on-device noise suppression and a better Indic ASR model.</li>
+      <li>Hindi TTS on the server for phones without a Hindi voice.</li>
+      <li>Login, roles and encryption at rest for real deployments.</li></ul></div>
+  </div>
+  <p class="small">Limits: prototype only. No login or multi-user dashboard yet, no direct government-portal integration, and the rule-based parser is tuned for Hindi/Hinglish ANC, PNC and immunization visits.</p>
+  <div class="foot"><span>Bol-Register · github.com/piyush0213/bol-register</span><span>9</span></div>
+</section>
+
+</body></html>
